@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}
+О нас
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+
+        <div class="text-center mb-5">
+            <h1 class="display-5 fw-bold">О нас</h1>
+            <p class="text-muted">
+                Немного информации о проекте и команде
+            </p>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+
+                <h4 class="mb-3">📌 Наш проект</h4>
+                <p class="text-secondary">
+                    Это простой блог, созданный на Django и Bootstrap 5.
+                    Здесь пользователи могут читать и публиковать посты,
+                    а также оценивать их по рейтингу.
+                </p>
+
+                <h4 class="mt-4 mb-3">🚀 Цель</h4>
+                <p class="text-secondary">
+                    Цель проекта — обучение backend-разработке,
+                    работе с базами данных, шаблонами и веб-структурой.
+                </p>
+
+                <h4 class="mt-4 mb-3">👨‍💻 Технологии</h4>
+
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">Django</li>
+                    <li class="list-group-item">Bootstrap 5</li>
+                    <li class="list-group-item">SQLite / PostgreSQL</li>
+                    <li class="list-group-item">HTML / CSS</li>
+                </ul>
+
+            </div>
+        </div>
+
+        <!-- CONTACT BLOCK -->
+        <div class="card mt-4 shadow-sm">
+            <div class="card-body text-center">
+
+                <h5>📬 Контакты</h5>
+                <p class="text-muted mb-2">
+                    Если есть вопросы — напишите нам
+                </p>
+
+                <a href="mailto:example@mail.com" class="btn btn-primary btn-sm">
+                    Написать email
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

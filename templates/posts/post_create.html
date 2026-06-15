@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}
+Создать пост
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h3>Создать пост</h3>
+            </div>
+
+            <div class="card-body">
+
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <!-- TITLE -->
+                    <div class="mb-3">
+                        <label>Title</label>
+                        <input type="text" name="title" class="form-control" value="{{ request.POST.title }}">
+
+                        {% if errors.title %}
+                        <div class="text-danger small">
+                            {{ errors.title }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label>User</label>
+                        <input type="text" name="user" class="form-control" value="{{ request.POST.user }}">
+
+                        {% if errors.user %}
+                        <div class="text-danger small">
+                            {{ errors.user }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- CONTENT -->
+                    <div class="mb-3">
+                        <label>Content</label>
+                        <textarea name="content" class="form-control" rows="5">{{ request.POST.content }}</textarea>
+
+                        {% if errors.content %}
+                        <div class="text-danger small">
+                            {{ errors.content }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- RATE -->
+                    <div class="mb-3">
+                        <label>Rate</label>
+                        <input type="number" name="rate" class="form-control" value="{{ request.POST.rate }}">
+
+                        {% if errors.rate %}
+                        <div class="text-danger small">
+                            {{ errors.rate }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- IMAGE -->
+                    <div class="mb-3">
+                        <label>Image</label>
+                        <input type="file" name="image" class="form-control">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Создать
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

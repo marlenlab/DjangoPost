@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Мои посты{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">📌 Мои посты</h2>
+
+<div class="row">
+
+    {% for post in posts %}
+
+    <div class="col-md-4">
+        <div class="card p-3 mb-3">
+
+            <h5>{{ post.title }}</h5>
+
+            <p>{{ post.content|truncatewords:20 }}</p>
+
+            <div class="d-flex gap-2">
+
+                <a href="{% url 'post_update' post.pk %}" class="btn btn-primary btn-sm">
+                    ✏️ Редактировать
+                </a>
+
+                <a href="{% url 'post_delete' post.pk %}" class="btn btn-danger btn-sm">
+                    🗑 Удалить
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+    {% empty %}
+    <p>У тебя пока нет постов</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}
