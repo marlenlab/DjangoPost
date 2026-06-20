@@ -18,23 +18,34 @@ from django.contrib import admin
 from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
-from post.views import home, post_list, post_detail, about, post_create, post_update, post_delete
+from post.views import home, about
 from User.views import register_user, login_user , logout_user, my_posts
+from post.views import (
+    PostListView,
+    PostDetailView,
+    PostUpdateView,
+    PostCreateView,
+    PostDeleteView,
+)
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("", home, name="home"),
     path("about/", about, name="about"),
-    path("posts/", post_list, name="post_list"),
-    path("posts/<int:pk>/", post_detail, name="post_detail"),
-    path("posts/post/", post_create, name="post_create"),
-    path("posts/<int:pk>/edit/", post_update, name="post_update"),
-    path("posts/<int:pk>/delete/", post_delete, name="post_delete"),
+    path("posts/", PostListView.as_view(), name="post_list"),
+    path("posts/<int:pk>/", PostDetailView.as_view(), name="post_detail"),
+    path("posts/post/", PostCreateView.as_view(), name="post_create"),
+    path("posts/<int:pk>/edit/", PostUpdateView.as_view(), name="post_update"),
+    path("posts/<int:pk>/delete/", PostDeleteView.as_view(), name="post_delete"),
     path("users/register/", register_user, name="register_user"),
-    path('users/login/', login_user, name='login_user'),
-    path('users/', logout_user, name='logout_user'), # type: ignore
-    path('posts/my/', my_posts, name='my_posts'),
+    path("users/login/", login_user, name="login_user"),
+    path("users/", logout_user, name="logout_user"),  # type: ignore
+    path("posts/my/", my_posts, name="my_posts"),
 ]
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+    # path("posts/", post_list, name="post_list"),
+    # path("posts/<int:pk>/", post_detail, name="post_detail"),
+    #   path("posts/<int:pk>/edit/", post_update, name="post_update"),
